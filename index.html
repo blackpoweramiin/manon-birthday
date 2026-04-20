@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You 💘</title>
+
+<style>
+body {
+  margin: 0;
+  overflow: hidden;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #ff758c, #a1c4fd);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  text-align: center;
+  color: white;
+}
+
+/* Fade in animation */
+.container {
+  animation: fadeIn 2s ease;
+}
+
+@keyframes fadeIn {
+  from {opacity:0;}
+  to {opacity:1;}
+}
+
+/* Typing effect */
+#typing {
+  font-size: 40px;
+  border-right: 3px solid white;
+  white-space: nowrap;
+  overflow: hidden;
+  width: 0;
+  animation: typing 4s steps(30, end) forwards, blink 0.8s infinite;
+}
+
+@keyframes typing {
+  to { width: 100%; }
+}
+
+@keyframes blink {
+  50% { border-color: transparent; }
+}
+
+p {
+  font-size: 20px;
+  margin-top: 20px;
+}
+
+/* Button */
+button {
+  margin-top: 25px;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 25px;
+  background: white;
+  color: #ff4d6d;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+button:hover {
+  transform: scale(1.1);
+}
+
+/* Secret message */
+#secret {
+  display: none;
+  margin-top: 20px;
+  font-size: 22px;
+}
+
+/* Hearts */
+.heart {
+  position: absolute;
+  bottom: -50px;
+  animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: translateY(-110vh); opacity: 0; }
+}
+
+/* Confetti */
+.confetti {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  top: -10px;
+  animation: fall 5s linear infinite;
+}
+
+@keyframes fall {
+  to { transform: translateY(110vh) rotate(360deg); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <!-- EDIT HER NAME HERE -->
+  <h1 id="typing"> 💖 Happy Birthday MON AMOUURR 💖</h1>
+
+  <!-- EDIT YOUR MESSAGE HERE -->
+  <p>Joyeux anniversaire mon amour…  
+J’ai tellement de chance de pouvoir t’appeler ma femme, aujourd’hui et pour toujours 💍✨</p>
+
+  <button onclick="showSecret()">💌 OPEN ME 💌</button>
+
+  <!-- SECRET MESSAGE -->
+  <div id="secret">
+    I didn’t just make this page for your birthday…  
+    I made it because you deserve something different and SPECIAL 💫  
+    Je l’ai faite parce que tu es devenue tout pour moi 💖
+  </div>
+</div>
+
+<!-- MUSIC (replace link if you want another song) -->
+<audio autoplay loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mp3">
+</audio>
+
+<script>
+// Reveal message
+function showSecret() {
+  document.getElementById("secret").style.display = "block";
+}
+
+// Hearts
+setInterval(() => {
+  const h = document.createElement("div");
+  h.className = "heart";
+  h.innerHTML = "💖";
+  h.style.left = Math.random()*100+"vw";
+  h.style.fontSize = (15+Math.random()*25)+"px";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+},300);
+
+// Confetti
+setInterval(() => {
+  const c = document.createElement("div");
+  c.className = "confetti";
+  c.style.left = Math.random()*100+"vw";
+  c.style.background =
+    ["#ff0","#f0f","#0ff","#0f0","#f00","#00f"][Math.floor(Math.random()*6)];
+  document.body.appendChild(c);
+  setTimeout(()=>c.remove(),5000);
+},150);
+</script>
+
+</body>
+</html>
